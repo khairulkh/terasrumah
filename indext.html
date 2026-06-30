@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TERU COFFEE — Katalog Produk</title>
+  <meta name="description" content="Katalog produk TERU COFFEE: signature coffee, pure black, non-coffee, snacks, dan biji kopi. Pesan via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#09230f;
+      --panel:#121a2b;
+      --panel2:#0f1626;
+      --text:#e8eefc;
+      --muted:#aab6d6;
+      --brand:#c68b4f;
+      --brand2:#f0c27a;
+      --ok:#23c55e;
+      --danger:#ef4444;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(255, 245, 250, 0.8), transparent 55%),
+                  radial-gradient(900px 700px at 110% 10%, rgba(255, 245, 250, 0.8), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,25,.72);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(250, 250, 250, 0.95), rgba(250, 248, 246, 0.95));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(198,139,79,.25);
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .logo img{
+      width:32px; height:32px; border-radius:1px;
+      object-fit:contain;
+    }
+    .navlinks{display:flex; gap:18px; align-items:center}
+    .navlinks a{color:var(--muted); font-weight:600; font-size:14px}
+    .navlinks a:hover{color:var(--text)}
+    .pill{
+      padding:9px 12px; border:1px solid var(--border);
+      border-radius:999px; background: rgba(255,255,255,.03);
+      display:inline-flex; gap:8px; align-items:center;
+      font-weight:700; font-size:13px;
+    }
+    .pill .dot{
+      width:10px; height:10px; border-radius:50%; background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(35,197,94,.18);
+    }
+
+    /* Cart */
+    .cart-fab{
+      position:fixed; right:18px; top:86px; z-index:40;
+      width:54px; height:54px; border-radius:18px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center;
+      cursor:pointer;
+    }
+    .cart-badge{
+      position:absolute; transform: translate(18px, -18px);
+      min-width:22px; height:22px; border-radius:999px;
+      background: var(--brand2);
+      color:#2b1a06; font-weight:900; font-size:12px;
+      display:grid; place-items:center;
+      padding:0 7px;
+      border:1px solid rgba(0,0,0,.25);
+    }
+
+    /* Sections */
+    section{padding:36px 0}
+    .hero{padding:26px 0 20px}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} .cart-fab{top:104px} }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(800px 260px at 10% 0%, rgba(240,194,122,.25), transparent 55%),
+                  radial-gradient(600px 260px at 85% 0%, rgba(198,139,79,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-card-inner{position:relative; padding:26px}
+    .hero-title{margin:8px 0 10px; font-size:40px; line-height:1.1; letter-spacing:-.6px}
+    @media (max-width: 520px){ .hero-title{font-size:32px} }
+    .hero-sub{color:var(--muted); font-size:16px; max-width:560px}
+    .cta-row{display:flex; gap:12px; align-items:center; margin-top:16px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:800;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.07)}
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(198,139,79,.95), rgba(240,194,122,.95));
+      border:1px solid rgba(255,255,255,.22);
+      color:#2b1a06;
+    }
+
+    .menu-preview{
+      padding:18px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .menu-preview h3{margin:0; font-size:16px}
+    .kpi-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .kpi{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+    }
+    .kpi .num{font-size:20px; font-weight:900}
+    .kpi .lab{color:var(--muted); font-weight:700; font-size:12px; margin-top:2px}
+
+    .filters{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .tab{
+      padding:10px 12px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:800; font-size:13px;
+      cursor:pointer;
+    }
+    .tab.active{
+      color:#2b1a06;
+      background: linear-gradient(135deg, rgba(198,139,79,.95), rgba(240,194,122,.95));
+      border-color: rgba(255,255,255,.25);
+    }
+
+    /* Products grid */
+    .products-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap}
+    .products-head h2{margin:0; font-size:20px}
+    .search{
+      display:flex; gap:10px; align-items:center;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.03);
+      min-width: 260px;
+    }
+    .search input{
+      width:100%; border:0; outline:0;
+      background:transparent; color:var(--text);
+      font-weight:700;
+    }
+    .search input::placeholder{color: rgba(170,182,214,.7)}
+
+    .grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;
+      margin-top:16px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 620px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      overflow:hidden;
+      display:flex; flex-direction:column;
+      min-height: 320px;
+    }
+    .thumb{
+      height: 158px;
+      background: linear-gradient(135deg, rgba(198,139,79,.28), rgba(255,255,255,.03));
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .thumb .tag{
+      position:absolute; left:10px; top:10px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:900; font-size:12px;
+    }
+    .card-body{padding:14px; display:flex; flex-direction:column; gap:10px; flex:1}
+    .card-title{font-weight:950; font-size:16px}
+    .card-desc{color:var(--muted); font-weight:650; font-size:13px; min-height:34px}
+    .price-row{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .price{
+      font-weight:950; letter-spacing:-.2px;
+      display:flex; flex-direction:column;
+    }
+    .price .sub{color:var(--muted); font-weight:750; font-size:12px}
+    .mini-btn{
+      border-radius:14px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .mini-btn:hover{background: rgba(255,255,255,.06)}
+
+    /* Modal */
+    .overlay{position:fixed; inset:0; background: rgba(0,0,0,.55); z-index:80; display:none;}
+    .overlay.open{display:block}
+    .modal{
+      position:fixed; z-index:90;
+      top:50%; left:50%; transform: translate(-50%, -50%);
+      width:min(980px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      overflow:auto;
+      border-radius: 20px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(18,26,43,.96), rgba(12,18,32,.96));
+      box-shadow: var(--shadow);
+      display:none;
+    }
+    .modal.open{display:block}
+    .modal-inner{padding:16px}
+    .modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .modal-title{font-size:20px; font-weight:950; margin:0}
+    .xbtn{border:1px solid var(--border); border-radius:14px; background: rgba(255,255,255,.03); color:var(--text); padding:10px 12px; cursor:pointer; font-weight:900}
+    .xbtn:hover{background: rgba(255,255,255,.06)}
+
+    .detail-grid{display:grid; grid-template-columns: .95fr 1.05fr; gap:14px; margin-top:14px}
+    @media (max-width: 900px){ .detail-grid{grid-template-columns:1fr} }
+
+    .detail-media{
+      border:1px solid var(--border);
+      border-radius: 18px;
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .detail-media img{width:100%; height:320px; object-fit:cover; display:block}
+    .detail-media .media-overlay{
+      padding:14px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.55));
+      margin-top:-84px;
+      position:relative;
+      color:white;
+      font-weight:900;
+    }
+
+    .detail-body{border:1px solid var(--border); border-radius:18px; padding:14px; background: rgba(255,255,255,.02)}
+    .detail-body .section-title{font-weight:950; margin:0 0 8px; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px}
+    .detail-body p{margin:0 0 12px; color:var(--text); font-weight:700}
+    .chips{display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 12px}
+    .chip{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      color:var(--muted);
+    }
+    .chip.active{color:#2b1a06; background: linear-gradient(135deg, rgba(198,139,79,.95), rgba(240,194,122,.95));}
+
+    .action-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .qty{
+      display:flex; align-items:center; gap:10px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:8px 10px;
+    }
+    .qty button{
+      width:34px; height:34px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:950;
+      cursor:pointer;
+    }
+    .qty button:hover{background: rgba(255,255,255,.06)}
+    .qty span{font-weight:950; min-width: 22px; text-align:center}
+
+    .addbtn{
+      padding:12px 16px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.25);
+      background: linear-gradient(135deg, rgba(198,139,79,.95), rgba(240,194,122,.95));
+      color:#2b1a06;
+      font-weight:950;
+      cursor:pointer;
+      display:flex; align-items:center; gap:10px;
+    }
+    .addbtn:hover{filter: brightness(1.03)}
+
+    /* Cart drawer */
+    .drawer-overlay{position:fixed; inset:0; background: rgba(0,0,0,.50); z-index:70; display:none}
+    .drawer-overlay.open{display:block}
+    .drawer{
+      position:fixed; right:0; top:0; height:100vh; width: min(420px, 92vw);
+      z-index:75;
+      background: linear-gradient(180deg, rgba(18,26,43,.98), rgba(12,18,32,.98));
+      border-left:1px solid var(--border);
+      transform: translateX(105%);
+      transition: transform .2s ease;
+      display:flex; flex-direction:column;
+    }
+    .drawer.open{transform: translateX(0)}
+    .drawer-head{padding:14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .drawer-head h3{margin:0; font-size:16px; font-weight:950}
+    .drawer-body{padding:14px; overflow:auto; flex:1}
+    .cart-empty{color:var(--muted); font-weight:800; padding:18px 6px}
+    table{width:100%; border-collapse:collapse}
+    th, td{padding:10px 6px; border-bottom:1px solid rgba(255,255,255,.07); font-weight:800}
+    th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px}
+    td{font-size:13px}
+    .row-item{display:flex; gap:10px; align-items:flex-start}
+    .row-icon{width:34px; height:34px; border-radius:12px; border:1px solid var(--border); background: rgba(255,255,255,.03); display:grid; place-items:center; flex:0 0 auto}
+    .row-meta{display:flex; flex-direction:column; gap:2px}
+    .row-name{font-weight:950}
+    .row-sub{color:var(--muted); font-weight:750; font-size:12px}
+
+    .drawer-foot{padding:14px; border-top:1px solid var(--border)}
+    .total{display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:950; margin-bottom:10px}
+    .checkout{
+      width:100%;
+      padding:12px 14px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.22);
+      background: linear-gradient(135deg, rgba(35,197,94,.95), rgba(132,255,168,.75));
+      color:#06210f;
+      font-weight:1000;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .checkout:hover{filter: brightness(1.03)}
+
+    /* Store + footer */
+    .two-col{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 900px){ .two-col{grid-template-columns:1fr} }
+    .panel{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.20);
+    }
+    .panel h2{margin:0 0 10px; font-size:18px}
+    .list{display:flex; flex-direction:column; gap:10px; color:var(--muted); font-weight:750}
+    .list .item{display:flex; gap:10px; align-items:flex-start}
+    .map-link{display:inline-flex; align-items:center; gap:10px; font-weight:950; margin-top:8px}
+    .map-link .badge{background: rgba(255,255,255,.05); border:1px solid var(--border); padding:8px 10px; border-radius:999px}
+
+    .testimonials{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 980px){ .testimonials{grid-template-columns:1fr} }
+    .t-card{border:1px solid var(--border); border-radius: var(--radius); background: rgba(255,255,255,.03); padding:16px}
+    .stars{color: var(--brand2); font-weight:1000; letter-spacing:.5px}
+    .t-text{margin:10px 0; font-weight:800; color:var(--text)}
+    .t-name{color:var(--muted); font-weight:900}
+
+    footer{padding:24px 0 38px; color:var(--muted); font-weight:800}
+    .payrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .paychip{border:1px solid var(--border); background: rgba(255,255,255,.03); padding:9px 12px; border-radius:999px; color:var(--text)}
+
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" aria-label="TERU COFFEE">
+        <div class="logo" aria-hidden="true">
+          <!-- LOGO: ganti src dengan logo TERU COFFEE -->
+          <img src="images\logo\logo.jpg" alt="TERU COFFEE Logo" onerror="this.style.display='none'" />
+        </div>
+        <div>
+          TERU COFFEE<br/>
+          <span style="color:var(--muted); font-size:12px; font-weight:800">Katalog Produk &amp; Pesan WA</span>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Navigasi">
+        <a href="#katalog">Katalog</a>
+        <a href="#toko">Toko</a>
+        <a href="#testimoni">Testimoni</a>
+        <span class="pill"><span class="dot"></span> Respon cepat via WA</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cart-fab" id="cartFab" role="button" tabindex="0" aria-label="Buka keranjang">
+    <span style="font-size:20px">🛒</span>
+    <span class="cart-badge" id="cartBadge">0</span>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" aria-label="Keranjang">
+    <div class="drawer-head">
+      <h3>Keranjang Belanja</h3>
+      <button class="xbtn" id="closeDrawer">Tutup</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartEmpty" class="cart-empty">Keranjang masih kosong. Tambahkan produk dari katalog.</div>
+      <div id="cartTableWrap" style="display:none">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left">Item</th>
+              <th>Qty</th>
+              <th style="text-align:right">Harga</th>
+            </tr>
+          </thead>
+          <tbody id="cartTbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="total">
+        <span>Total</span>
+        <span id="cartTotal">Rp0</span>
+      </div>
+      <button class="checkout" id="checkoutBtn" disabled>
+        🟢 Checkout via WhatsApp
+      </button>
+      <div style="color:rgba(170,182,214,.9); font-weight:800; font-size:12px; margin-top:10px" id="checkoutHint">
+        Setelah checkout, pesan otomatis akan terbuka di WhatsApp.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <div class="overlay" id="modalOverlay" aria-hidden="true"></div>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="productModalTitle">Nama Produk</h2>
+          <div style="color:var(--muted); font-weight:850; margin-top:6px" id="productModalCategory">Kategori</div>
+        </div>
+        <button class="xbtn" id="closeModal">Tutup</button>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img id="productModalImg" alt="Foto produk" />
+          <div class="media-overlay" id="productModalImgOverlay">Close-up latte art dengan logo TERU di foam</div>
+        </div>
+
+        <div class="detail-body">
+          <div class="section-title">Deskripsi</div>
+          <p id="productModalDesc"></p>
+
+          <div class="section-title" style="margin-top:14px">Varian</div>
+          <div class="chips" id="variantChips"></div>
+
+          <div class="section-title" style="margin-top:10px">Size</div>
+          <div class="chips" id="sizeChips"></div>
+
+          <div class="action-row">
+            <div class="qty" aria-label="Jumlah">
+              <button type="button" id="qtyMinus" aria-label="Kurangi qty">−</button>
+              <span id="qtyVal">1</span>
+              <button type="button" id="qtyPlus" aria-label="Tambah qty">+</button>
+            </div>
+            <button class="addbtn" id="addToCartBtn">
+              [+] Tambah ke Keranjang
+            </button>
+          </div>
+
+          <div style="margin-top:12px; color:var(--muted); font-weight:850; font-size:13px" id="priceLine"></div>
+          <div style="margin-top:6px; color:rgba(170,182,214,.9); font-weight:800; font-size:12px" id="availabilityLine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="hero-card-inner">
+              <div class="pill" style="width:max-content; background:rgba(255,255,255,.03)">
+                ☕ Katalog TERU COFFEE
+              </div>
+              <h1 class="hero-title">Nikmati Setiap <span style="color:var(--brand2);">Tetesan</span> Kebahagiaan — TERU COFFEE</h1>
+              <div class="hero-sub">Kopi pilihan dari biji terbaik Nusantara, diseduh dengan cinta untuk harimu.</div>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#katalog" aria-label="Lihat menu kami">
+                  ☕ Lihat Menu Kami
+                </a>
+                <a class="btn" href="#toko" aria-label="Lihat info toko">📍 Info Toko</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="menu-preview">
+              <h3>Rekomendasi cepat</h3>
+              <div class="kpi-grid">
+                <div class="kpi"><div class="num" id="kpiProducts">0</div><div class="lab">Produk</div></div>
+                <div class="kpi"><div class="num" id="kpiCats">0</div><div class="lab">Kategori</div></div>
+                <div class="kpi"><div class="num">5★</div><div class="lab">Rata-rata testimoni</div></div>
+                <div class="kpi"><div class="num">WA</div><div class="lab">Checkout otomatis</div></div>
+              </div>
+              <div style="border-top:1px solid var(--border); padding-top:12px; color:var(--muted); font-weight:850; font-size:13px">
+                Klik produk untuk detail, pilih varian &amp; size, lalu tambah ke keranjang.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog">
+      <div class="container">
+        <div class="products-head">
+          <div>
+            <h2>Kategori Produk</h2>
+            <div class="filters" id="categoryTabs" aria-label="Filter kategori">
+              <!-- Tabs injected -->
+            </div>
+          </div>
+          <div class="search" aria-label="Cari produk">
+            <span aria-hidden="true">🔎</span>
+            <input id="searchInput" type="text" placeholder="Cari: latte, americano, matcha, pisang goreng..." />
+          </div>
+        </div>
+
+        <div class="grid" id="productsGrid" aria-live="polite">
+          <!-- Product cards injected -->
+        </div>
+      </div>
+    </section>
+
+    <section id="toko">
+      <div class="container">
+        <div class="two-col">
+          <div class="panel">
+            <h2>Informasi Toko TERU COFFEE</h2>
+            <div class="list">
+              <div class="item"><span aria-hidden="true">📍</span> <span>📍 Alamat: <b id="storeAddress">Komplek perumahan Jabal Rahmah Lestari, Gang Mina,No. B. 08,Kota Padang</b></span></div>
+              <div class="item"><span aria-hidden="true">🗺️</span> <span>
+                Google Maps:
+                <a class="map-link" id="mapsLink" href="https://maps.app.goo.gl/Wbx3Tx7LTfsTS58w8" target="_blank" rel="noreferrer">
+                  <span class="badge">Klik untuk navigasi</span>
+                </a>
+              </span></div>
+              <div class="item"><span aria-hidden="true">⏰</span> <span>Jam Buka: 24 jam</span></div>
+              <div class="item"><span aria-hidden="true">📞</span> <span>
+                WA: <a id="waLink" href="#" target="_blank" rel="noreferrer" style="text-decoration:underline; color:var(--text)">085121555070</a>
+              </span></div>
+              <div class="item"><span aria-hidden="true">📷</span> <span>Instagram: <a id="igLink" href="https://www.instagram.com/teru_space/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noreferrer" style="text-decoration:underline; color:var(--text)">@teru_space</a></span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Testimoni</h2>
+            <div class="testimonials" id="testimonialsGrid">
+              <!-- Inject -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="font-weight:1000; color:var(--text); margin-bottom:8px">Metode Pembayaran</div>
+        <div class="payrow" aria-label="Metode pembayaran">
+          <span class="paychip">💳 QRIS</span>
+          <span class="paychip">BCA</span>
+          <span class="paychip">Mandiri</span>
+          <span class="paychip">OVO</span>
+          <span class="paychip">DANA</span>
+          <span class="paychip">Cash</span>
+        </div>
+        <div style="margin-top:14px; font-size:12px">© <span id="year"></span> TERU COFFEE — Katalog &amp; Pesan via WhatsApp</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ================================================================
+    //  KONFIGURASI
+    // ================================================================
+
+    // ⚠️ GANTI DENGAN NOMOR WA ASLI TERU COFFEE
+    const WA_NUMBER = '085121555070';
+
+    const STORE = {
+      address: 'Komplek perumahan Jabal Rahmah Lestari, Gang Mina,No. B. 08,Kota Padang',
+      mapsUrl: 'mapsLink" href="https://maps.app.goo.gl/Wbx3Tx7LTfsTS58w8" target=',
+      waUrl: 'https://wa.me/6285121555070' + WA_NUMBER.replace(/[^0-9]/g,''),
+      igUrl: 'https://www.instagram.com/teru_space/?utm_source=ig_web_button_share_sheet'
+    };
+
+    // ================================================================
+    //  DATA PRODUK (dengan path foto ke folder images/produk/)
+    // ================================================================
+
+    const products = [
+      // ─── SIGNATURE COFFEE ───
+      {
+        id: 1,
+        name: 'Americano',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Kopi hitam klasik yang bersih menyegarkan.',
+        price: 15000,
+        priceLabel: 'Rp15.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/americano.jpeg',
+        imgAlt: 'Teru Latte dengan latte art',
+        overlay: 'Rasa kopi yang murni, ringan dan menyegarkan, cocok untuk setiap saat',
+        stock: true
+      },
+      {
+        id: 2,
+        name: 'Kopi Susu Caramel',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Paduan mewah kopi susu karamel legit.',
+        price: 25000,
+        priceLabel: 'Rp25.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 25000, Large: 30000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/caramel.jpeg',
+        imgAlt: 'Teru Caramel Macchiato',
+        overlay: 'Caramel drizzle di atas foam yang creamy',
+        stock: true
+      },
+      {
+        id: 3,
+        name: 'Coco Milk Coffee',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Espresso, susu segar, dan aroma kelapa premium.',
+        price: 24000,
+        priceLabel: 'Rp24.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 24000, Large: 29000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/cocomilk.jpeg',
+        imgAlt: 'Teru Mocha',
+        overlay: 'Perpaduan espresso pilihan dan susu kelapa segar',
+        stock: true
+      },
+
+      // ─── PURE BLACK ───
+      {
+        id: 4,
+        name: 'Coldbrew',
+        category: 'Cold Brew Series',
+        categoryLabel: 'Cold Brew Series',
+        desc: 'Seduh dingin, rasa halus rendah asam.',
+        price: 18000,
+        priceLabel: 'Rp18.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 18000, Large: 22000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/coldbrew.jpeg',
+        imgAlt: 'Coldbrew',
+        overlay: 'Kopi hitam klasik untuk penikmat sejati',
+        stock: true
+      },
+      {
+        id: 5,
+        name: 'Espresso',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Ekstraksi murni kopi hitam pekat intens.',
+        price: 28000,
+        priceLabel: 'Rp28.000',
+        size: ['Single'],
+        priceSize: { Single: 28000 },
+        variant: ['Hot'],
+        img: 'images/produk/espresso.jpeg',
+        imgAlt: 'Espresso',
+        overlay: 'Pure, Bold, Real',
+        stock: true
+      },
+      {
+        id: 6,
+        name: 'Kopi Susu Gula Aren',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Espresso, susu, manisnya gula aren autentik.',
+        price: 15000,
+        priceLabel: 'Rp15.000',
+        size: ['Single', 'Double'],
+        priceSize: { Single: 15000, Double: 20000 },
+        variant: ['Hot'],
+        img: 'images/produk/gulaaren.jpeg',
+        imgAlt: 'Gula Aren',
+        overlay: 'Gula aren yang manis dan kental',
+        stock: true
+      },
+
+      // ─── NON-COFFEE ───
+      {
+        id: 7,
+        name: 'Ice Tea',
+        category: 'Non-Coffee',
+        categoryLabel: 'Non-Coffee',
+        desc: 'Teh es klasik penyegar dahaga seketika.',
+        price: 24000,
+        priceLabel: 'Rp24.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 24000, Large: 29000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/icetea.jpeg',
+        imgAlt: 'Ice Tea',
+        overlay: 'Tea dingin dengan rasa yang segar',
+        stock: true
+      },
+      {
+        id: 8,
+        name: 'Kopi Talua',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Espresso kuat berpadu krim telur gurih.',
+        price: 20000,
+        priceLabel: 'Rp20.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 20000, Large: 25000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/kopitelur.jpeg',
+        imgAlt: 'Kopi Talua',
+        overlay: 'Creamy, bold and Uniquely Teru',
+        stock: true
+      },
+      {
+        id: 9,
+        name: 'Kopi Milo',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Kombinasi pas kopi dan cokelat Milo.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/kopmil.jpeg',
+        imgAlt: 'Kopi Milo',
+        overlay: 'Perpaduan Kopi dan Milo yang Pas, nikmat setiap saat',
+        stock: true
+      },
+      {
+        id: 10,
+        name: 'Latte Coffee',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Espresso dengan kelembutan susu premium creamy.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/lattecoffee.jpeg',
+        imgAlt: 'Coffee Latte',
+        overlay: 'Lembut, Seimbang dan Nikmat Setiap Saat',
+        stock: true
+      },
+      {
+        id: 11,
+        name: 'Mint Mojito Sprite',
+        category: 'Cold Brew Series',
+        categoryLabel: 'Cold Brew Series',
+        desc: 'Sensasi segar mint, Sprite, cold brew.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/mintmojitosprite.jpeg',
+        imgAlt: 'Mint Mojito Sprite',
+        overlay: 'Minuman taro kekinian dengan warna ungu cantik',
+        stock: true
+      },
+      {
+        id: 12,
+        name: 'Mint Mojito Tea',
+        category: 'Non-Coffee',
+        categoryLabel: 'Non-Coffee',
+        desc: 'Kesegaran teh, mint, soda, cold brew.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/mintmokito.jpeg',
+        imgAlt: 'Mint Mojito Tea',
+        overlay: 'Ringan, Segar dan Menyegarkan',
+        stock: true
+      },
+      {
+        id: 13,
+        name: 'Kopi Susu Pandan',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Kopi susu aroma pandan alami wangi.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/pandan.jpeg',
+        imgAlt: 'Coffee Pandan',
+        overlay: 'Lembut, wangi Pandan, nikmat setiap saat',
+        stock: true
+      },
+      {
+        id: 14,
+        name: 'Kopi Sanger',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Kopi hitam susu manis khas Teru.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/sanger.jpeg',
+        imgAlt: 'Sanger',
+        overlay: 'Manis, Bold dan Bikin Nagih',
+        stock: true
+      },
+      {
+        id: 15,
+        name: 'Sparkling Lychee',
+        category: 'Cold Brew Series',
+        categoryLabel: 'Cold Brew Series',
+        desc: 'Perpaduan segar cold brew buah leci.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/sparklinglychee.jpeg',
+        imgAlt: 'Sparkling Lychee',
+        overlay: 'Minuman taro kekinian dengan warna ungu cantik',
+        stock: true
+      },
+      {
+        id: 16,
+        name: 'Sparkling White Peach',
+        category: 'Cold Brew Series',
+        categoryLabel: 'Cold Brew Series',
+        desc: 'Kopi dingin, aroma  peach, soda segar..',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/sparklingwhite.jpeg',
+        imgAlt: 'Sparkling White Peach',
+        overlay: 'Ringan, Fruity dan Menyegarkan',
+        stock: true
+      },
+      {
+        id: 17,
+        name: 'Kopi Susu Vanila',
+        category: 'Coffee',
+        categoryLabel: 'Coffee',
+        desc: 'Kopi susu lembut beraroma vanilla elegan.',
+        price: 22000,
+        priceLabel: 'Rp22.000',
+        size: ['Regular', 'Large'],
+        priceSize: { Regular: 22000, Large: 27000 },
+        variant: ['Hot', 'Ice'],
+        img: 'images/produk/vanila.jpeg',
+        imgAlt: 'Kopi Susu Vanila',
+        overlay: 'Lembut, Wangi Vanila, Nikmat Setiap Saat',
+        stock: true
+      },
+
+      // ─── SNACKS ───
+      {
+        id: 10,
+        name: 'Pisang Goreng',
+        category: 'snacks',
+        categoryLabel: 'Snacks',
+        desc: '3 pcs pisang goreng madu, crispy outside soft inside',
+        price: 12000,
+        priceLabel: 'Rp12.000',
+        size: ['Porsi'],
+        priceSize: { Porsi: 12000 },
+        variant: ['Original'],
+        img: 'images/produk/pisang-goreng.jpg',
+        imgAlt: 'Pisang Goreng',
+        overlay: 'Pisang goreng madu crispy',
+        stock: true
+      },
+
+      // ─── BIJI KOPI ───
+      {
+        id: 13,
+        name: 'Arabica Gayo 250gr',
+        category: 'beans',
+        categoryLabel: 'Biji Kopi',
+        desc: 'Single origin dari Aceh, rasa fruity dan ringan',
+        price: 85000,
+        priceLabel: 'Rp85.000',
+        size: ['250gr'],
+        priceSize: { '250gr': 85000 },
+        variant: ['Biji Utuh', 'Giling'],
+        img: 'images/produk/arabica-gayo.jpg',
+        imgAlt: 'Arabica Gayo',
+        overlay: 'Biji kopi Arabica Gayo pilihan',
+        stock: true
+      },
+  
+    ];
+
+    // ================================================================
+    //  DATA TESTIMONI
+    // ================================================================
+
+    const testimonials = [
+      {
+        name: 'Hamdi celalu kuat',
+        text: 'Aku sii yess ya, Gatau kalau mas anang!.',
+        stars: 5,
+        avatar: 'images/testimoni/rina.jpg'
+      },
+      {
+        name: 'Genta pargoy',
+        text: 'Kopinya autentik, tempatnya adem. Rekomendasi buat WFH!',
+        stars: 5,
+        avatar: 'images/testimoni/andi.jpg'
+      },
+      {
+        name: 'Kepsek muda',
+        text: 'Sasuai di Dakuangan Ambo, sabana sero!',
+        stars: 5,
+        avatar: 'images/testimoni/sari.jpg'
+      }
+    ];
+
+    // ================================================================
+    //  STATE
+    // ================================================================
+
+    let cart = [];
+    let currentCategory = 'all';
+    let currentProduct = null;
+    let currentQty = 1;
+    let currentVariant = null;
+    let currentSize = null;
+
+    // ================================================================
+    //  DOM REFS
+    // ================================================================
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    const grid = $('#productsGrid');
+    const tabs = $('#categoryTabs');
+    const searchInput = $('#searchInput');
+    const cartBadge = $('#cartBadge');
+    const cartFab = $('#cartFab');
+    const drawer = $('#drawer');
+    const drawerOverlay = $('#drawerOverlay');
+    const closeDrawer = $('#closeDrawer');
+    const cartTbody = $('#cartTbody');
+    const cartEmpty = $('#cartEmpty');
+    const cartTableWrap = $('#cartTableWrap');
+    const cartTotal = $('#cartTotal');
+    const checkoutBtn = $('#checkoutBtn');
+
+    // Modal
+    const modal = $('#productModal');
+    const modalOverlay = $('#modalOverlay');
+    const closeModal = $('#closeModal');
+    const modalTitle = $('#productModalTitle');
+    const modalCategory = $('#productModalCategory');
+    const modalImg = $('#productModalImg');
+    const modalImgOverlay = $('#productModalImgOverlay');
+    const modalDesc = $('#productModalDesc');
+    const variantChips = $('#variantChips');
+    const sizeChips = $('#sizeChips');
+    const qtyVal = $('#qtyVal');
+    const qtyMinus = $('#qtyMinus');
+    const qtyPlus = $('#qtyPlus');
+    const addToCartBtn = $('#addToCartBtn');
+    const priceLine = $('#priceLine');
+    const availabilityLine = $('#availabilityLine');
+
+    // ================================================================
+    //  RENDER FUNCTIONS
+    // ================================================================
+
+    function getCategories() {
+      const cats = products.map(p => p.category);
+      return ['all', ...new Set(cats)];
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'all') return 'Semua';
+      const map = {
+        signature: 'Signature Coffee',
+        black: 'Pure Black',
+        noncoffee: 'Non-Coffee',
+        snacks: 'Snacks',
+        beans: 'Biji Kopi'
+      };
+      return map[cat] || cat;
+    }
+
+    function renderTabs() {
+      const cats = getCategories();
+      tabs.innerHTML = cats.map(cat =>
+        `<button class="tab ${cat === currentCategory ? 'active' : ''}" data-cat="${cat}">${getCategoryLabel(cat)}</button>`
+      ).join('');
+      tabs.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.cat;
+          renderTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.toLowerCase().trim();
+      let filtered = products;
+
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(p => p.category === currentCategory);
+      }
+
+      if (query) {
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.categoryLabel.toLowerCase().includes(query)
+        );
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:30px; text-align:center; color:var(--muted); font-weight:800;">Tidak ada produk yang cocok dengan pencarian.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const priceDisplay = p.priceSize ? Object.entries(p.priceSize).map(([s, h]) =>
+          `${s}: Rp${h.toLocaleString()}`
+        ).join(' | ') : p.priceLabel;
+        return `
+          <div class="card" data-id="${p.id}">
+            <div class="thumb">
+              <img src="${p.img}" alt="${p.imgAlt}" onerror="this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop'" />
+              <span class="tag">${p.categoryLabel}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-desc">${p.desc}</div>
+              <div class="price-row">
+                <div class="price">
+                  ${p.priceLabel}
+                  <span class="sub">${p.size.join(' / ')}</span>
+                </div>
+                <button class="mini-btn" data-id="${p.id}">Detail</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-id]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          // prevent if click on button inside
+          if (e.target.closest('.mini-btn')) return;
+          const id = parseInt(el.dataset.id);
+          openProduct(id);
+        });
+      });
+
+      grid.querySelectorAll('.mini-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = parseInt(btn.dataset.id);
+          openProduct(id);
+        });
+      });
+
+      // Update KPI
+      const uniqueCats = new Set(filtered.map(p => p.category));
+      $('#kpiProducts').textContent = filtered.length;
+      $('#kpiCats').textContent = uniqueCats.size;
+    }
+
+    // ================================================================
+    //  MODAL
+    // ================================================================
+
+    function openProduct(id) {
+      const p = products.find(prod => prod.id === id);
+      if (!p) return;
+      currentProduct = p;
+      currentQty = 1;
+      qtyVal.textContent = '1';
+
+      // Set data
+      modalTitle.textContent = p.name;
+      modalCategory.textContent = p.categoryLabel;
+      modalImg.src = p.img;
+      modalImg.alt = p.imgAlt;
+      modalImg.onerror = function() {
+        this.src = 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop';
+      };
+      modalImgOverlay.textContent = p.overlay || p.desc;
+      modalDesc.textContent = p.desc;
+
+      // Variants
+      const hasVariants = p.variant && p.variant.length > 0 && !(p.variant.length === 1 && p.variant[0] === 'Original');
+      if (hasVariants) {
+        variantChips.style.display = 'flex';
+        variantChips.innerHTML = p.variant.map(v =>
+          `<button class="chip ${currentVariant === v ? 'active' : ''}" data-variant="${v}">${v}</button>`
+        ).join('');
+        variantChips.querySelectorAll('.chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            variantChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentVariant = chip.dataset.variant;
+            updatePriceDisplay();
+          });
+        });
+        // Set default variant
+        if (!currentVariant || !p.variant.includes(currentVariant)) {
+          currentVariant = p.variant[0];
+          variantChips.querySelector('.chip')?.classList.add('active');
+        }
+      } else {
+        variantChips.style.display = 'none';
+        currentVariant = 'Standard';
+      }
+
+      // Sizes
+      const hasSizes = p.size && p.size.length > 0;
+      if (hasSizes) {
+        sizeChips.style.display = 'flex';
+        sizeChips.innerHTML = p.size.map(s =>
+          `<button class="chip ${currentSize === s ? 'active' : ''}" data-size="${s}">${s}</button>`
+        ).join('');
+        sizeChips.querySelectorAll('.chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            sizeChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentSize = chip.dataset.size;
+            updatePriceDisplay();
+          });
+        });
+        // Set default size
+        if (!currentSize || !p.size.includes(currentSize)) {
+          currentSize = p.size[0];
+          sizeChips.querySelector('.chip')?.classList.add('active');
+        }
+      } else {
+        sizeChips.style.display = 'none';
+        currentSize = 'Standard';
+      }
+
+      updatePriceDisplay();
+
+      // Stock
+      if (p.stock) {
+        availabilityLine.textContent = '✅ Tersedia';
+        availabilityLine.style.color = '#23c55e';
+        addToCartBtn.disabled = false;
+      } else {
+        availabilityLine.textContent = '❌ Habis';
+        availabilityLine.style.color = '#ef4444';
+        addToCartBtn.disabled = true;
+      }
+
+      modal.classList.add('open');
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      modal.classList.remove('open');
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updatePriceDisplay() {
+      if (!currentProduct) return;
+      const p = currentProduct;
+      let price = p.price;
+
+      if (p.priceSize && currentSize && p.priceSize[currentSize]) {
+        price = p.priceSize[currentSize];
+      }
+
+      priceLine.textContent = `💰 ${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(price)}`;
+      if (currentVariant && currentVariant !== 'Standard') {
+        priceLine.textContent += ` • ${currentVariant}`;
+      }
+      if (currentSize && currentSize !== 'Standard') {
+        priceLine.textContent += ` • ${currentSize}`;
+      }
+      priceLine.dataset.price = price;
+    }
+
+    // ================================================================
+    //  CART
+    // ================================================================
+
+    function addToCart() {
+      if (!currentProduct) return;
+      if (!currentProduct.stock) return;
+
+      const p = currentProduct;
+      let price = p.price;
+
+      if (p.priceSize && currentSize && p.priceSize[currentSize]) {
+        price = p.priceSize[currentSize];
+      }
+
+      const item = {
+        id: p.id,
+        name: p.name,
+        variant: currentVariant || 'Standard',
+        size: currentSize || 'Standard',
+        price: price,
+        qty: currentQty,
+        img: p.img
+      };
+
+      // Check if same item exists
+      const existing = cart.find(c =>
+        c.id === item.id && c.variant === item.variant && c.size === item.size
+      );
+
+      if (existing) {
+        existing.qty += item.qty;
+      } else {
+        cart.push(item);
+      }
+
+      updateCartUI();
+      closeProductModal();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartBadge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartEmpty.style.display = 'block';
+        cartTableWrap.style.display = 'none';
+        checkoutBtn.disabled = true;
+      } else {
+        cartEmpty.style.display = 'none';
+        cartTableWrap.style.display = 'block';
+        checkoutBtn.disabled = false;
+
+        cartTbody.innerHTML = cart.map((item, index) => `
+          <tr>
+            <td>
+              <div class="row-item">
+                <div class="row-icon">${item.variant !== 'Standard' ? item.variant.slice(0,1) : '☕'}</div>
+                <div class="row-meta">
+                  <span class="row-name">${item.name}</span>
+                  <span class="row-sub">${item.variant} • ${item.size}</span>
+                </div>
+              </div>
+            </td>
+            <td style="text-align:center">
+              <button onclick="changeQty(${index}, -1)" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--text); padding:2px 8px; cursor:pointer;">−</button>
+              <span style="margin:0 6px;">${item.qty}</span>
+              <button onclick="changeQty(${index}, 1)" style="background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--text); padding:2px 8px; cursor:pointer;">+</button>
+            </td>
+            <td style="text-align:right">Rp${(item.price * item.qty).toLocaleString()}</td>
+          </tr>
+        `).join('');
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        cartTotal.textContent = `Rp${total.toLocaleString()}`;
+      }
+
+      // Update checkout button
+      if (cart.length > 0) {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        checkoutBtn.textContent = `🟢 Checkout via WhatsApp (Rp${total.toLocaleString()})`;
+      } else {
+        checkoutBtn.textContent = '🟢 Checkout via WhatsApp';
+      }
+    }
+
+    function changeQty(index, delta) {
+      if (cart[index]) {
+        cart[index].qty = Math.max(1, cart[index].qty + delta);
+        updateCartUI();
+      }
+    }
+
+    // ================================================================
+    //  CHECKOUT
+    // ================================================================
+
+    function checkout() {
+      if (cart.length === 0) return;
+
+      let message = `Halo TERU COFFEE! Saya mau pesan:%0A`;
+      cart.forEach(item => {
+        message += `- ${item.name} (${item.variant}, ${item.size}) x${item.qty} = Rp${(item.price * item.qty).toLocaleString()}%0A`;
+      });
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      message += `%0A*Total: Rp${total.toLocaleString()}*%0A%0ASaya ambil di toko / minta diantar. Terima kasih!`;
+
+      const waUrl = `https://wa.me/${WA_NUMBER.replace(/[^0-9]/g,'')}?text=${message}`;
+      window.open(waUrl, '_blank');
+
+      // Kosongkan keranjang setelah checkout
+      cart = [];
+      updateCartUI();
+      closeDrawerFn();
+    }
+
+    // ================================================================
+    //  DRAWER
+    // ================================================================
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawerFn() {
+      drawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ================================================================
+    //  RENDER TESTIMONI
+    // ================================================================
+
+    function renderTestimonials() {
+      const container = document.getElementById('testimonialsGrid');
+      container.innerHTML = testimonials.map(t => `
+        <div class="t-card">
+          <div class="stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+          <div class="t-text">"${t.text}"</div>
+          <div class="t-name">— ${t.name}</div>
+        </div>
+      `).join('');
+    }
+
+    // ================================================================
+    //  SEARCH
+    // ================================================================
+
+    searchInput.addEventListener('input', renderProducts);
+
+    // ================================================================
+    //  EVENT LISTENERS
+    // ================================================================
+
+    // Cart Fab
+    cartFab.addEventListener('click', openDrawer);
+    closeDrawer.addEventListener('click', closeDrawerFn);
+    drawerOverlay.addEventListener('click', closeDrawerFn);
+
+    // Modal
+    closeModal.addEventListener('click', closeProductModal);
+    modalOverlay.addEventListener('click', closeProductModal);
+
+    // Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('open')) closeProductModal();
+        if (drawer.classList.contains('open')) closeDrawerFn();
+      }
+    });
+
+    // Qty
+    qtyMinus.addEventListener('click', () => {
+      currentQty = Math.max(1, currentQty - 1);
+      qtyVal.textContent = currentQty;
+    });
+    qtyPlus.addEventListener('click', () => {
+      currentQty = Math.min(99, currentQty + 1);
+      qtyVal.textContent = currentQty;
+    });
+
+    // Add to cart
+    addToCartBtn.addEventListener('click', addToCart);
+
+    // Checkout
+    checkoutBtn.addEventListener('click', checkout);
+
+    // WA Link
+    document.getElementById('waLink').href = STORE.waUrl;
+    document.getElementById('waLink').textContent = WA_NUMBER;
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ================================================================
+    //  INIT
+    // ================================================================
+
+    renderTabs();
+    renderProducts();
+    renderTestimonials();
+    updateCartUI();
+
+    console.log('✅ TERU COFFEE siap!');
+    console.log('📁 Pastikan folder "images/" ada dengan struktur:');
+    console.log('   images/logo.jpg');
+    console.log('   images/produk/*.jpg');
+    console.log('   images/testimoni/*.jpg');
+    console.log('📞 Ganti WA_NUMBER di config dengan nomor asli TERU COFFEE');
+  </script>
+</body>
+</html>
